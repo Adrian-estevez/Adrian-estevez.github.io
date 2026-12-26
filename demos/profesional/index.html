@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Barbería Filo · Reservas · Ejemplo plan Profesional</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--acc:#e8b04a;--mut:#9aa3b2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f4f8;font-family:Inter,sans-serif}
+.demo{background:#e8b04a;color:#111;font:12px/1 monospace;text-align:center;padding:9px;letter-spacing:.05em;font-weight:700}
+.w{max-width:620px;margin:auto;padding:28px 18px 60px}h1{font:700 2.4rem Oswald,sans-serif;text-transform:uppercase;margin:0}h1 span{color:var(--acc)}
+.sub{color:var(--mut);margin:6px 0 26px}.step{margin-bottom:26px}.step h2{font:500 .8rem Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(110px,1fr))}.g.s{grid-template-columns:1fr}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 10px;transition:.15s}
+button:hover:not(:disabled){border-color:var(--acc)}button.on{background:var(--acc);border-color:var(--acc);color:#111;font-weight:600}button:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.sv{display:flex;justify-content:space-between;text-align:left}.sv small{color:inherit;opacity:.65;display:block}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;font:inherit;margin-bottom:12px}
+.go{width:100%;background:var(--acc);color:#111;font-weight:700;border-color:var(--acc);padding:16px}.go:disabled{background:var(--card);color:var(--mut)}
+.ok{background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:22px;text-align:center}.ok h3{font:700 1.6rem Oswald;margin:0 0 6px;color:var(--acc)}
+a{color:var(--acc)}.hide{display:none}
+</style></head><body>
+<div class="demo">EJEMPLO FICTICIO · PLAN PROFESIONAL · Vista cliente /demo</div>
+<div class="w"><h1>Barbería <span>Filo</span></h1><p class="sub">Reserva tu cita en 4 toques. Sin llamadas, sin esperas.</p>
+<div id="form"><div class="step"><h2>1 · Servicio</h2><div class="g s" id="sv"></div></div>
+<div class="step hide" id="s2"><h2>2 · Día</h2><div class="g" id="dy"></div></div>
+<div class="step hide" id="s3"><h2>3 · Hora</h2><div class="g" id="hr"></div></div>
+<div class="step hide" id="s4"><h2>4 · Tu nombre</h2><input id="nm" placeholder="Nombre" autocomplete="name"><button class="go" id="go" disabled>Confirmar reserva</button></div></div>
+<div class="ok hide" id="done"></div>
+<p class="sub" style="margin-top:36px;font-size:.85rem">Reserva guiada por botones: sin IA ni costes de API. · <a href="agenda.html">Ver panel /agenda</a></p></div>
+<script>
+const SV=[['Corte clásico','15 €','30 min'],['Corte + barba','22 €','45 min'],['Arreglo de barba','10 €','20 min'],['Corte infantil','12 €','30 min']];
+const $=i=>document.getElementById(i),get=k=>JSON.parse(localStorage.getItem(k)||'[]'),st={};
+const pad=n=>String(n).padStart(2,'0'),key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const sel=(box,b)=>{[...box.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')};
+SV.forEach((s,i)=>{const b=document.createElement('button');b.className='sv';b.innerHTML=`<span>${s[0]}<small>${s[2]}</small></span><b>${s[1]}</b>`;b.onclick=()=>{st.sv=s[0];st.hr=null;sel($('sv'),b);$('s2').classList.remove('hide');$('s3').classList.add('hide');$('s4').classList.add('hide');chk()};$('sv').append(b)});
+const days=[];for(let i=0;days.length<6;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()!=0)days.push(d)}
+days.forEach(d=>{const b=document.createElement('button');b.innerHTML=d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});b.onclick=()=>{st.d=key(d);st.hr=null;sel($('dy'),b);hours(d);$('s3').classList.remove('hide');$('s4').classList.add('hide')};$('dy').append(b)});
+function hours(d){$('hr').innerHTML='';const taken=[...get('citas').filter(c=>c.d==st.d).map(c=>c.h),...get('bloqueos').filter(c=>c.d==st.d).map(c=>c.h)],now=new Date();
+for(let m=600;m<1200;m+=30){const h=`${pad(m/60|0)}:${pad(m%60)}`,b=document.createElement('button');b.textContent=h;
+const past=key(now)==st.d&&m<=now.getHours()*60+now.getMinutes();b.disabled=taken.includes(h)||past;b.onclick=()=>{st.hr=h;sel($('hr'),b);$('s4').classList.remove('hide');chk()};$('hr').append(b)}}
+const chk=()=>$('go').disabled=!(st.sv&&st.d&&st.hr&&$('nm').value.trim());$('nm').oninput=chk;
+$('go').onclick=()=>{const c=get('citas');c.push({sv:st.sv,d:st.d,h:st.hr,n:$('nm').value.trim()});localStorage.setItem('citas',JSON.stringify(c));
+$('form').classList.add('hide');$('done').classList.remove('hide');$('done').innerHTML=`<h3>¡Reserva confirmada!</h3><p>${st.sv} · ${new Date(st.d).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})} a las ${st.hr}</p><p style="color:#9aa3b2">Aparece al instante en el panel de agenda del negocio.</p><button onclick="location.reload()">Nueva reserva</button>`};
+</script></body></html>

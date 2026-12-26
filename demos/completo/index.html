@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Clínica Aurora · Ejemplo plan Completo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5f0;--ink:#14312e;--acc:#0f766e;--soft:#e4efec;--mut:#5d716e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,sans-serif}
+.demo{background:#111;color:#fff;font:12px/1 monospace;text-align:center;padding:9px;letter-spacing:.05em}.demo b{color:#5eead4}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:1080px;margin:auto;padding:22px 20px}nav b{font:600 1.3rem Fraunces,serif}nav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:.9rem;border-bottom:2px solid var(--acc);padding-bottom:2px}
+.w{max-width:1080px;margin:auto;padding:0 20px}.hero{padding:40px 0 70px;display:grid;gap:30px;grid-template-columns:1.2fr .8fr;align-items:end}
+h1{font:400 clamp(2.4rem,7vw,5rem)/1 Fraunces,serif;margin:0}h1 i{color:var(--acc)}.hero p{color:var(--mut);font-size:1.1rem;max-width:440px;margin:18px 0 26px}
+.art{aspect-ratio:4/5;border-radius:200px 200px 16px 16px;background:radial-gradient(circle at 30% 25%,#fff 0 8%,transparent 9%),linear-gradient(160deg,#99d5cc,#0f766e);display:grid;place-items:center;font:400 7rem Fraunces;color:#fff;opacity:.95}
+.cta{display:inline-block;background:var(--ink);color:#fff;padding:16px 26px;border-radius:99px;font-weight:700;text-decoration:none;border:0;font-size:1rem;cursor:pointer}
+h2{font:400 2.4rem Fraunces,serif;margin:0 0 8px}section{padding:50px 0}.lab{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-bottom:10px}
+.sel{display:grid;grid-template-columns:260px 1fr;gap:28px;margin-top:26px}.tabs{display:flex;flex-direction:column;gap:8px}
+.tb{text-align:left;font:inherit;font-weight:700;padding:16px;border-radius:14px;border:1px solid #d6dedb;background:transparent;color:var(--ink);cursor:pointer}.tb.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pn{background:var(--soft);border-radius:20px;padding:30px}.pn h3{font:400 2rem Fraunces;margin:0 0 10px}.pn p{color:var(--mut);line-height:1.6}.meta{display:flex;gap:26px;margin:18px 0 22px}.meta b{display:block;font:600 1.5rem Fraunces}.meta span{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.1em}
+.cita{background:var(--ink);color:#fff;border-radius:28px;padding:40px;margin-bottom:60px}.cita h2{color:#fff}.cita .lab{color:#5eead4}
+.g{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px}.g button{font:inherit;color:#fff;background:transparent;border:1px solid #3d5a56;border-radius:10px;padding:11px 15px;cursor:pointer}.g button.on{background:#5eead4;color:#0b2a27;border-color:#5eead4;font-weight:700}
+.cita h4{margin:18px 0 4px;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:#9fb8b4}
+input{width:100%;max-width:340px;padding:14px;border-radius:10px;border:1px solid #3d5a56;background:#0c2926;color:#fff;font:inherit;margin-bottom:16px}
+.cita .cta{background:#5eead4;color:#0b2a27}.cita .cta:disabled{opacity:.35}#ok{display:none;background:#0c2926;border-radius:16px;padding:24px}
+footer{text-align:center;color:var(--mut);font-size:.85rem;padding:0 0 40px}
+@media(max-width:760px){.hero,.sel{grid-template-columns:1fr}.art{display:none}.tabs{flex-direction:row;overflow-x:auto}.tb{white-space:nowrap}.cita{padding:26px 20px}}
+</style></head><body>
+<div class="demo">EJEMPLO FICTICIO · <b>Plan Completo</b> · web a medida + reservas integradas</div>
+<nav><b>Clínica Aurora</b><a href="#cita">Pedir cita</a></nav>
+<div class="w"><div class="hero"><div><div class="lab">Odontología · Madrid</div><h1>Una sonrisa <i>cuidada</i>, sin prisas.</h1><p>Tratamientos explicados con claridad, equipo cercano y cita en menos de un minuto.</p><a class="cta" href="#cita">Pedir cita</a></div><div class="art">A</div></div>
+<section id="trat"><div class="lab">Tratamientos</div><h2>Elige y descubre qué incluye</h2><div class="sel"><div class="tabs" id="tabs"></div><div class="pn" id="pn"></div></div></section>
+<section id="cita" class="cita"><div class="lab">Reserva integrada</div><h2>Pide tu cita</h2>
+<div id="form"><h4>Tratamiento</h4><div class="g" id="gt"></div><h4>Día</h4><div class="g" id="gd"></div><h4>Hora</h4><div class="g" id="gh"></div><h4>Tu nombre</h4><input id="nm" placeholder="Nombre y apellidos"><br><button class="cta" id="go" disabled>Solicitar cita</button></div>
+<div id="ok"></div></section></div><footer>© Clínica Aurora · Web de ejemplo creada por adrianestv</footer>
+<script>
+const T=[['Revisión y limpieza','Primera visita con diagnóstico completo, limpieza profunda y plan personalizado. Sin compromiso.','45 €','45 min'],['Blanqueamiento','Aclarado dental supervisado por el clínico. Resultados visibles desde la primera sesión y duraderos.','190 €','60 min'],['Ortodoncia invisible','Alineadores transparentes, a medida y casi imperceptibles. Revisiones cada 6–8 semanas.','desde 1.800 €','Plan a medida'],['Implantes','Recupera una pieza con titanio biocompatible. Estudio 3D previo e intervención guiada.','desde 950 €','90 min']];
+const $=i=>document.getElementById(i),st={t:T[0][0]},pad=n=>String(n).padStart(2,'0');
+T.forEach((t,i)=>{const b=document.createElement('button');b.className='tb'+(i?'':' on');b.textContent=t[0];b.onclick=()=>{[...$('tabs').children].forEach(x=>x.classList.remove('on'));b.classList.add('on');show(i);pick(t[0])};$('tabs').append(b)});
+function show(i){const t=T[i];$('pn').innerHTML=`<h3>${t[0]}</h3><p>${t[1]}</p><div class="meta"><div><b>${t[2]}</b><span>Precio</span></div><div><b>${t[3]}</b><span>Duración</span></div></div><a class="cta" href="#cita" onclick="pick('${t[0]}')">Pedir cita para esto</a>`}
+function mk(box,items,cb,on){box.innerHTML='';items.forEach(v=>{const b=document.createElement('button');b.textContent=v[1];if(v[0]==on)b.className='on';b.onclick=()=>{[...box.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');cb(v[0])};box.append(b)})}
+function pick(t){st.t=t;mk($('gt'),T.map(x=>[x[0],x[0]]),v=>{st.t=v;chk()},t);chk()}
+const days=[];for(let i=1;days.length<5;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()%6)days.push(d)}
+mk($('gd'),days.map(d=>[d.toISOString(),d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'})]),v=>{st.d=v;chk()});
+const hs=[];for(let m=540;m<=1080;m+=45)if(m<840||m>=960)hs.push(`${pad(m/60|0)}:${pad(m%60)}`);
+mk($('gh'),hs.map(h=>[h,h]),v=>{st.h=v;chk()});
+const chk=()=>$('go').disabled=!(st.t&&st.d&&st.h&&$('nm').value.trim());$('nm').oninput=chk;
+$('go').onclick=()=>{const f=new Date(st.d).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}),n=$('nm').value.trim(),msg=encodeURIComponent(`Hola, soy ${n}. Confirmo mi cita de ${st.t} el ${f} a las ${st.h}.`);
+$('form').style.display='none';$('ok').style.display='block';$('ok').innerHTML=`<h2 style="color:#5eead4">¡Cita solicitada!</h2><p>${st.t} · ${f} · ${st.h}<br>Te confirmaremos por WhatsApp en pocas horas.</p><a class="cta" href="https://wa.me/34600000000?text=${msg}">Confirmar por WhatsApp</a>`};
+show(0);pick(T[0][0]);
+</script></body></html>

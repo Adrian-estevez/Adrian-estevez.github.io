@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Agenda · Barbería Filo · Ejemplo plan Profesional</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--acc:#e8b04a;--mut:#9aa3b2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f2f4f8;font-family:Inter,sans-serif}
+.demo{background:#e8b04a;color:#111;font:12px/1 monospace;text-align:center;padding:9px;font-weight:700;letter-spacing:.05em}
+.w{max-width:760px;margin:auto;padding:28px 18px 60px}h1{font:700 2.2rem Oswald;text-transform:uppercase;margin:0}h1 span{color:var(--acc)}
+.sub{color:var(--mut);margin:6px 0 22px}.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:20px}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;white-space:nowrap}
+button.on{background:var(--acc);color:#111;border-color:var(--acc);font-weight:600}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:8px}
+.row b{font:500 1.2rem Oswald;color:var(--acc);margin-right:12px}.row small{color:var(--mut)}.x{padding:6px 10px;font-size:.8rem}
+h2{font:500 .8rem Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:28px 0 12px}.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.g button.bl{background:#3a1d1d;border-color:#7f2d2d;color:#fca5a5}.g button.bk{background:#1d2b3a;border-color:#2d5a7f;color:#93c5fd;cursor:default}
+.empty{color:var(--mut);padding:18px;border:1px dashed var(--line);border-radius:12px;text-align:center}a{color:var(--acc)}
+</style></head><body>
+<div class="demo">EJEMPLO FICTICIO · PLAN PROFESIONAL · Panel /agenda (en la versión real, con acceso protegido)</div>
+<div class="w"><h1>Agenda <span>Filo</span></h1><p class="sub">Citas del día y bloqueo de horas presenciales. <a href="index.html">← Vista cliente</a></p>
+<div class="tabs" id="tabs"></div><h2>Citas</h2><div id="list"></div><h2>Toca una hora para bloquearla (cliente en tienda, descanso…)</h2><div class="g" id="grid"></div>
+<p style="margin-top:32px"><button onclick="if(confirm('¿Borrar todos los datos de la demo?')){localStorage.removeItem('citas');localStorage.removeItem('bloqueos');draw()}">Reiniciar demo</button></p></div>
+<script>
+const $=i=>document.getElementById(i),get=k=>JSON.parse(localStorage.getItem(k)||'[]'),set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const pad=n=>String(n).padStart(2,'0'),key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;let cur=key(new Date());
+const days=[];for(let i=0;days.length<6;i++){const d=new Date();d.setDate(d.getDate()+i);if(d.getDay()!=0)days.push(d)}
+function draw(){$('tabs').innerHTML='';days.forEach(d=>{const b=document.createElement('button'),k=key(d);b.textContent=d.toLocaleDateString('es-ES',{weekday:'short',day:'numeric'});b.className=k==cur?'on':'';b.onclick=()=>{cur=k;draw()};$('tabs').append(b)});
+const ci=get('citas').filter(c=>c.d==cur).sort((a,b)=>a.h.localeCompare(b.h));
+$('list').innerHTML=ci.length?ci.map(c=>`<div class="row"><div><b>${c.h}</b>${c.n}<br><small>${c.sv}</small></div><button class="x" data-h="${c.h}">Cancelar</button></div>`).join(''):'<div class="empty">Sin citas. Haz una reserva desde la vista cliente y aparecerá aquí.</div>';
+$('list').querySelectorAll('.x').forEach(b=>b.onclick=()=>{set('citas',get('citas').filter(c=>!(c.d==cur&&c.h==b.dataset.h)));draw()});
+const bl=get('bloqueos').filter(c=>c.d==cur).map(c=>c.h);$('grid').innerHTML='';
+for(let m=600;m<1200;m+=30){const h=`${pad(m/60|0)}:${pad(m%60)}`,b=document.createElement('button'),r=ci.some(c=>c.h==h);b.textContent=r?h+' ●':h;
+if(r)b.className='bk';else{if(bl.includes(h))b.className='bl';b.onclick=()=>{const a=get('bloqueos');set('bloqueos',bl.includes(h)?a.filter(x=>!(x.d==cur&&x.h==h)):[...a,{d:cur,h}]);draw()}}$('grid').append(b)}}
+draw()
+</script></body></html>
